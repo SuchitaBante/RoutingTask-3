@@ -1,0 +1,70 @@
+<div class="row">
+    <div class="col-md-4">
+        <mat-card class="mb-4">
+            <img [src]="user.profileImage" alt="user.userName" title="user.userName" width="400" height="350"
+                class="img-fluid rounded">
+            <h4 class="fw-bold">
+                {{user.userName}}
+                <small>{{user.userRole}}</small>
+            </h4>
+            <p>{{user.profileDescription}}</p>
+            <mat-card-actions class="d-flex justify-content-between">
+                <button routerLink="edit" mat-raised-button color="primary">Edit</button>
+                <button mat-raised-button color="warn" (click)="onRemoveUser()">Remove</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+    <div class="col-md-8">
+        <mat-card class="mb-4 userinfo">
+            <h3 class="fw-bold">
+                Basic Information
+            </h3>
+            <p class="m-0">
+                User ID: {{user.userId}}
+            </p>
+            <p class="m-0">
+                Experience{{user.experienceYears}}
+            </p>
+            <p class="m-0">
+                Status: <small class="badge" [ngClass]="{
+'bg-success': user.isActive,
+'bg-danger':!user.isActive
+                }">
+                    {{user.isActive? 'Active': 'Inactive'}}
+                </small>
+            </p>
+
+
+            <h3 class="fw-bold">
+                Skills
+            </h3>
+
+            <mat-card class="mb-4 p-3">
+
+                <mat-chip-list>
+                    <mat-chip *ngFor="let skill of user.skills">
+                        {{ skill }}
+                    </mat-chip>
+                </mat-chip-list>
+
+            </mat-card>
+
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h3 class="fw-bold"> Current Address</h3>
+                    <p class="mb-3">{{user.address.current.city}}</p>
+                    <p class="mb--3">{{user.address.current.country}}</p>
+                    <p class="mb-3">{{user.address.current.state}}</p>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="fw-bold">Permanent Address</h3>
+                    <p class="mb-3">{{user.address.permanent.country}}</p>
+                    <p class="mb-3">{{user.address.permanent.state}}</p>
+                    <p class="mb-3">{{user.address.permanent.city}}</p>
+                    <p class="mb-3">{{user.address.permanent.zipcode}}</p>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

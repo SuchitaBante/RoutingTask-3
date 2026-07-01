@@ -1,0 +1,53 @@
+.custom-navbar {
+    background: linear-gradient(90deg, #467af3, #7af549);
+    padding: 12px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 28px;
+    font-weight: 700;
+    margin-right: 40px;
+    letter-spacing: 1px;
+}
+
+.navbar-nav {
+    gap: 10px;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffc107 !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.btn-warning {
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+}
+
+.btn-warning:hover {
+    transform: translateY(-2px);
+    transition: 0.3s ease;
+}
