@@ -1,41 +1,48 @@
-<div class="row">
-    <div class="col-md-12 text-right mt-3">
-        <button routerLink="/product/addproduct" class="btn btn-outline-primary">Add Product</button>
-    </div>
-</div>
-
-<div class="container mt-4">
+<div class="container-fluid mt-4">
     <div class="row">
-        <div class="col-md-4 mb-4" [routerLink]="['/product', pro.pid]" [queryParams]="{cr: pro.canReturn}"
-            *ngFor="let pro of products ; trackByFun" routerLinkActive="active">
-            <div class="card h-100 shadow">
-                <img [src]="pro.pimage" class="card-img-top" [alt]="pro.pname"
-                    style="height: 250px; object-fit:cover ;">
-                <div class="card-body">
-                    <h4 class="card-title">{{pro.pname}}</h4>
-                    <p class="card-text text-muted">
-                        {{pro.pdescription}}
-                    </p>
-                    <h4 class="text-success">
-                        {{pro.pprice |currency: 'INR'}}
-                    </h4>
-                    <span class="badge p-2" [ngClass]="{
-        'bg-success': pro.pstatus ==='Delivered',
-        'bg-primary': pro.pstatus ==='Dispatched',
-        'bg-bg-warning': pro.pstatus==='In-Progress'}">
-                        {{pro.pstatus}}
-                    </span>
+        <div class="col-md-12 text-end mb-3">
+            <button routerLink="addproduct" class="btn btn-primary">
+                Add Product
+            </button>
+        </div>
+    </div>
 
-                    <div class="card-footer text-center">
-                        <div class="d-grid gap-2">
-                            <button class="btn btn-outline-primary mr-3" routerLink="/product/{{pro.pid}}"
-                                [queryParams]="{cr: pro.canReturn}">
-                                View Details </button>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="list-group" *ngIf="products.length>0; else NoData">
+                    <div class="list-group-item list-group-item-action product-item"
+                        *ngFor="let product of products; trackBy: trackByFun"
+                        [routerLink]="['/productdashboard', product.pid]" [queryParams]="{ cr: product.canReturn }"
+                        routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+
+                        <div class="d-flex">
+                            <img [src]="product.pimage" class="rounded me-3" width="100" height="100"
+                                style="object-fit: cover;">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">{{product.pname}}</h5>
+                                <span class="badge" [ngClass]="{
+                            'bg-success': product.pstatus==='Available',
+                            'bg-danger': product.pstatus==='Out of Stock',
+                            'bg-secondary': product.pstatus==='Booked'
+                        }">
+                                    {{product.pstatus}}</span>
+                            </div>
+
                         </div>
                     </div>
 
                 </div>
+                <ng-template #NoData>
+                    <div class="text-center p-5">
+                        <h4 class="text-muted">No Products Available</h4>
+                    </div>
+                </ng-template>
+
             </div>
+        </div>
+        <div class="col-md-8">
+            <router-outlet></router-outlet>
         </div>
 
     </div>

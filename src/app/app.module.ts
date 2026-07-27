@@ -21,6 +21,13 @@ import { UserdashboardComponent } from './shared/components/userdashboard/userda
 import { UserFormComponent } from './shared/components/user-form/user-form.component';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatCardModule} from '@angular/material/card';
+import { FairscardComponent } from './shared/components/fairscard/fairscard.component';
+import { FairdetailsComponent } from './shared/components/fairdetails/fairdetails.component';
+import { FairsdashboardComponent } from './shared/components/fairsdashboard/fairsdashboard.component';
+import { FairsComponent } from './shared/components/fairs/fairs.component';
+import { HttpClientModule } from '@angular/common/http';
+import { AuthComponent } from './shared/components/auth/auth.component';
+import { HomebannerComponent } from './shared/components/homebanner/homebanner.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +40,13 @@ import {MatCardModule} from '@angular/material/card';
     NavbarComponent,
     UserComponent,
     UserdashboardComponent,
-    UserFormComponent
+    UserFormComponent,
+    FairscardComponent,
+    FairdetailsComponent,
+    FairsdashboardComponent,
+    FairsComponent,
+    AuthComponent,
+    HomebannerComponent
   ],
   imports: [
     BrowserModule,
@@ -46,7 +59,8 @@ import {MatCardModule} from '@angular/material/card';
     FormsModule,
     MatButtonModule,
     MatChipsModule,
-    MatCardModule
+    MatCardModule,
+    HttpClientModule
 ],
   providers: [],
   bootstrap: [AppComponent]

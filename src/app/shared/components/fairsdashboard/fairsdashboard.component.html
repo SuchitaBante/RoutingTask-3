@@ -1,0 +1,16 @@
+<div class="container-fluid">
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <app-fairscard *ngFor="let fair of fairsArr" [fairsObj]="fair"></app-fairscard>
+        </div>
+        <div class="col-md-8">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

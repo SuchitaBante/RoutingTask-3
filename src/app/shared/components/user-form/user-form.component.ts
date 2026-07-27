@@ -41,10 +41,20 @@ export class UserFormComponent implements OnInit {
     })
   }
   onAddSkill() {
-    const skillControl = new FormControl('', Validators.required);
-    this.skillArr.push(skillControl);
 
+  if (this.skillArr.length > 0) {
+    const lastSkill = this.skillArr.at(this.skillArr.length - 1);
+
+    if (!lastSkill.value || lastSkill.value.trim() === '') {
+      lastSkill.markAsTouched();
+      return;
+    }
   }
+
+  this.skillArr.push(
+    new FormControl('', Validators.required)
+  );
+}
   get skillArr(): FormArray {
     return this.userForm.get('skills') as FormArray;
   }
@@ -102,30 +112,32 @@ export class UserFormComponent implements OnInit {
 
     })
   }
-  onAddUser() {
+ onAddUser() {
 
-    if (this.userForm.invalid) {
-      this.userForm.markAllAsTouched()
-    }
-    else {
-      let user: Iuser = {
-        ...this.userForm.value,
-        userId: Date.now().toString(),
-      }
-      this.userservice.createuser(user).subscribe({
-        next: res => {
-          console.log(res);
-          this.userForm.reset()
-          this.snackBar.opensnackbar(res.msg)
-          this.router.navigate(['/userdashboard'])
-        },
-        error: err => {
-          console.log(err);
-        }
-      })
-    }
-
+  if (this.userForm.invalid) {
+    this.userForm.markAllAsTouched();
+    return;
   }
+
+  const user: Iuser = {
+    ...this.userForm.value,
+    userId: Date.now().toString()
+  };
+
+  this.userservice.createuser(user).subscribe({
+    next: res => {
+      console.log(res);
+      this.userForm.reset();
+      this.skillArr.clear();
+      this.snackBar.opensnackbar(res.msg);
+      this.router.navigate(['/userdashboard']);
+    },
+    error: err => {
+      console.log(err);
+    }
+  });
+
+}
 
   onUpdateUser() {
 
@@ -151,8 +163,8 @@ export class UserFormComponent implements OnInit {
 
 
   }
-  onRemoveSkill() {
-
-  }
+ onRemoveSkill(index: number) {
+  this.skillArr.removeAt(index);
+}
 }
 

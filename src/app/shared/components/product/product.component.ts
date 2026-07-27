@@ -13,64 +13,63 @@ import { SnackbarService } from '../../services/snackbar.service';
   styleUrls: ['./product.component.scss']
 })
 export class ProductComponent implements OnInit {
-  productobj!: Iproduct
-  productId!: string
-  constructor(private proservice: ProductService, private router: Router, private routes: ActivatedRoute, private snackBar: MatSnackBar, private matDialog: MatDialog, private _snackbar: SnackbarService) { }
+ productobj!:Iproduct
+productId!:string
+  constructor(private snackBar:SnackbarService, private routes:ActivatedRoute, private productservice: ProductService, private matDialog: MatDialog, private router: Router) { }
 
   ngOnInit(): void {
     this.getAllProducts()
   }
-  getAllProducts() {
-
-    this.routes.params.subscribe(param => {
-      this.productId = param['productId']
-      if (this.productId) {
-        this.proservice.fetchproductsById(this.productId).subscribe({
-          next: data => {
-            this.productobj = data
-          }
-        })
+  getAllProducts(){
+this.routes.params.subscribe(params =>{
+  this.productId= params['productId'];
+  if(this.productId){
+    this.productservice.fetchproductsById(this.productId).subscribe({
+      next: (data) =>{
+        this.productobj=data;
       }
-    })
-
-
+    });
+  }else{
+this.productservice.fetchproducts().subscribe({
+  next: (products) =>{
+    if(products.length >0){
+      this.router.navigate(['/productdashboard', products[0].pid]);
+    }
   }
-
-  onEditProduct() {
-    this.router.navigate(['/product', this.productId, 'edit'], {
+})
+  }
+})
+  }
+  onEditProduct(){
+    this.router.navigate(['/productdashboard', this.productId, 'edit'],{
       queryParamsHandling: 'preserve',
-      relativeTo: this.routes
+      relativeTo:this.routes
     })
+}
+  onRemoveProduct(){
+    const config = new MatDialogConfig();
 
+  config.width ='400px';
+  config.disableClose= true;
+  config.data=`Are you sure you want to remove the Product with Id ${this.productId}?`;
 
-
-
-  }
-  onRemoveproduct() {
-    let config = new MatDialogConfig()
-    config.width = '400px',
-      config.disableClose = true
-    config.data = ` Are you Sure you want to Remove the Product With id${this.productId}`;
-
-
-    let matref = this.matDialog.open(GetConfirmComponent, config)
-    matref.afterClosed().subscribe(res => {
-      if (res) {
-        this.proservice.removeProduct(this.productId).subscribe({
-          next: res => {
-            this._snackbar.opensnackbar(res.msg)
-            this.router.navigate(['productdashboard'])
+  const matRef = this.matDialog.open(GetConfirmComponent, config);
+  matRef.afterClosed().subscribe({
+    next: (confirm)=>{
+      if(confirm){
+        this.productservice.removeProduct(this.productId).subscribe({
+          next: (res)=>{
+            this.snackBar.opensnackbar(res.msg);
+            this.router.navigate(['/productdashboard']);
           },
-          error: err => {
-            console.log(err)
+          error:(err)=>{
+            console.log(err);
           }
         })
       }
-    })
+    }
 
-
-
+  })
 
   }
-
 }

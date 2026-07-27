@@ -1,25 +1,38 @@
-<div class="row">
-    <div class="col-md-12 text-right mb-4">
-        <button mat-raised-button color="primary" routerLink="adduser">
-            Add User
-        </button>
-    </div>
-    <div class="col-md-3">
-        <ul class="list-group">
-            <li [routerLink]="['/userdashboard', user.userId]" routerLinkActive="active" *ngFor="let user of UserArr"
-                class="list-group-item">
-                {{user.userName}}
-                <small class="badge" [ngClass]="{
-                'bg-success': user.isActive,
-                'bg-danger' :!user.isActive}">
+<div class="container-fluid">
 
-                    {{user.userId}}
-                </small>
-            </li>
-        </ul>
-    </div>
-    <div class="col-md-9">
-        <router-outlet></router-outlet>
+    <div class="row">
+        <div class="col-md-12  mt-3 mb-3">
+            <button routerLink="adduser" mat-raised-button color="primary">
+                Add User
+            </button>
+        </div>
 
+        <div class="col-md-3">
+            <ul class="list-group">
+                <li
+                    *ngFor="let user of UserArr"
+                    class="list-group-item"
+                    [routerLink]="['/userdashboard', user.userId]"
+                    routerLinkActive="active">
+
+                    {{ user.userName }}
+                    <small
+                        class="badge"
+                        [ngClass]="{
+                            'bg-success': user.isActive,
+                            'bg-danger': !user.isActive
+                        }">
+                        {{ user.isActive ? 'Active' : 'Inactive' }}
+                    </small>
+
+                    {{ user.userId }}
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-9">
+            <router-outlet></router-outlet>
+        </div>
     </div>
+
 </div>

@@ -10,28 +10,28 @@ import { SnackbarService } from '../../services/snackbar.service';
   styleUrls: ['./userdashboard.component.scss']
 })
 export class UserdashboardComponent implements OnInit {
-UserArr!: Array<Iuser>
-  constructor(private userservice:UserService, private router:Router, private snackBar:SnackbarService) { }
+ UserArr!:Array<Iuser>
+
+  constructor(private userservice:UserService, private snackBar:SnackbarService, private router:Router) { }
 
   ngOnInit(): void {
     this.getUsers()
   }
 getUsers(){
-  this.userservice.fetchUsers().subscribe({
-    next: data=>{
-      this.UserArr = data
-      if(this.UserArr.length>0){
-        this.router.navigate([
-          '/userdashboard', this.UserArr[0].userId
-        ])
-      }
-    },
-    error:err =>{
-      this.snackBar.opensnackbar(err)
+this.userservice.fetchUsers().subscribe({
+  next:data=>{
+    this.UserArr=data
+    if (this.UserArr.length>0){
+      this.router.navigate([
+        '/userdashboard', this.UserArr[0].userId
+      ])
     }
-  })
+  },
+  error: err =>{
+    this.snackBar.opensnackbar(err)
+  }
+})
 }
-
-
-
+   
 }
+ 

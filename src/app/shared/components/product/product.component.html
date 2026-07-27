@@ -1,40 +1,41 @@
-<div class="row">
-    <div class="col-md-4 mb-4 offset-md-4">
-        <div class="card h-100 shadow" *ngIf="productId">
-            <img [src]="productobj.pimage" class="card-img-top" [alt]="productobj.pname"
-                style="height: 250px; object-fit: cover;">
-            <div class="card-body">
-                <h5 class="card-title">{{productobj.pname}}</h5>
-                <p class="card-title text-muted">
-                    {{productobj.pdescription}}
-                </p>
-                <h4 class="text-success">{{productobj.pprice | currency:'INR'}}</h4>
-
-                <p>
-                    <strong>Product ID:</strong>
-                    {{productobj.pid}}
-                </p>
-                <span class="badge p-2" [ngClass]="{
-                    'bg-success':productobj.pstatus==='Delivered',
-                    'bg-danger': productobj.pstatus==='In-Progress',
-                    'bg-primary': productobj.pstatus==='Dispatched'}">
-                </span>"
-            </div>
-            <div class="card-footer text-center">
-                <div class="d-flex justify-content-between">
-                    <button mat-mini-fab color="primary" (click)="onEditProduct()">
-                        <mat-icon>edit</mat-icon>
-                    </button>
-                    <button mat-mini-fab color="warn" (click)="onRemoveproduct()">
-                        <mat-icon>delete</mat-icon>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="roe">
+    <div class="col-md-6 offset-md-2 mb-4">
+        <div class="card shadow" *ngIf="productobj">
+            <img [src]="productobj.pimage"
+            [alt]="productobj.pname" class="card-img-top" style="height: 300px; object-fit: cover;">
+<div class="card-body">
+    <h4 class="card-title">{{productobj.pname}}</h4>
+    <p class="card-text text-muted">{{productobj.pdescription}}</p>
+    <h5 class="text-success">{{productobj.pprice | currency:'INR'}}</h5>
+    <p>
+        <strong>Product ID:</strong>
+        {{productobj.pid}}
+    </p>
+    <p>
+        <strong>Status:</strong>
+        <span class="badge ms-2" [ngClass]="{
+            'bg-success': productobj.pstatus==='Available',
+            'bg-danger': productobj.pstatus ==='Booked',
+            'bg-secondary': productobj.pstatus==='Maintenance'
+        }">
+        {{productobj.pstatus}}
+    </span>
+    </p>
 </div>
 
+<div class="card-footer">
+    <div class="d-flex justify-content-between">
+        <button mat-mini-fab color="primary" (click)="onEditProduct()">
+            <mat-icon>edit</mat-icon>
+        </button>
 
+        <button mat-mini-fab color="warn" (click)="onRemoveProduct()">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+</div>
+        </div>
+    </div>
+</div> 
 
-
-
+      
